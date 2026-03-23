@@ -1,8 +1,11 @@
-﻿namespace AssignmentOOP1;
+﻿using AssignmentOOP1.contract;
 
-public class StandardTicket : Ticket 
+namespace AssignmentOOP1;
+
+public class StandardTicket : Ticket ,IPrintable ,IOperations
 {
     public string SeatNumber { get; set; }
+    public bool IsBooked { get; set; }
 
     public StandardTicket(string movieName , decimal Price , string seatNumber)
     :base( movieName , Price)
@@ -16,9 +19,22 @@ public class StandardTicket : Ticket
         return base.ToString() + " "  +$"seatNumber: {SeatNumber}";
     }
 
-    public override void PrintTicket()
+    public void Print() => Console.WriteLine( ToString () + $"status {IsBooked} ");
+    public bool Booking()
     {
-      base.PrintTicket();
-      Console.WriteLine( $" ,seatNumber: {SeatNumber}");
+        if (IsBooked)
+            return false;
+
+        IsBooked = true;
+        return true;
+    }
+
+    public bool Cancellation()
+    {
+        if (!IsBooked)
+            return false;
+        
+        IsBooked = false;
+        return true;
     }
 }

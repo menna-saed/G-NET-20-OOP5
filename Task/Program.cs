@@ -1,4 +1,6 @@
-﻿namespace AssignmentOOP1;
+﻿using AssignmentOOP1.contract;
+
+namespace AssignmentOOP1;
 
 class Program
 {
@@ -104,6 +106,7 @@ class Program
         
       
   
+        /*
         Cinema myCinema = new Cinema("IMAX", "Sony 4K");
         Ticket ticket = new Ticket("dd", 150);
 
@@ -131,9 +134,43 @@ class Program
      
      
      Console.Write("============Cinema closed ============ \n" );
-     myCinema.projector.Close();
+     myCinema.projector.Close();*/
 
-    
+        
+        var mycinema = new Cinema("IMAX", "Sony 4K");
+        Console.Write("============cinema opened============ \n" );
+        mycinema.projector.Start();
+        Console.Write("============All Tickets ============ \n" );
+        Ticket standardTicket = new StandardTicket("Inception", 150, "A5");
+        Ticket vipTicket = new VipTickect("Interstellar", 250, true , 15.1m);
+        Ticket imaxTicket = new ImaxTickect("Avatar", 300, true);
+
+         
+         
+        mycinema.AddTicket(standardTicket); 
+        mycinema.AddTicket(vipTicket); 
+        mycinema.AddTicket(imaxTicket);
+        mycinema.PrintAll();
+
+
+
+        VipTickect Vip = new VipTickect("Interstellar", 150, true, 15.1m);
+        VipTickect copy = Vip.Clone();
+
+
+        copy.MovieName="Avatar";
+        Console.WriteLine(copy.MovieName);
+        Console.WriteLine(Vip.MovieName);
+
+        IOperations vipTickect = new VipTickect("Interstellar", 250, true, 15.1m);
+        bool cancelFirst =vipTickect.Cancellation();
+        Console.WriteLine("First Cancel attempt: " + (cancelFirst ? "Success" : "Failed"));
+        
+        
+        
+        
+        Console.Write("============cinema closed============ \n" );
+        mycinema.projector.Close();
     }      
     
 }

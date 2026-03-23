@@ -1,4 +1,6 @@
-﻿namespace AssignmentOOP1;
+﻿using AssignmentOOP1.contract;
+
+namespace AssignmentOOP1;
 
 public class Cinema
 {
@@ -79,21 +81,22 @@ public class Cinema
        }
    }
 
-   public void PrintAllTickets()
+   public void PrintAll()
    {
-       foreach (var  ticket in _tickets)
+       foreach (var ticket in _tickets)
        {
-           if (ticket != null)
+           if (ticket is IPrintable printable)
            {
-               ticket.PrintTicket();
+               printable.Print();
            }
        }
    }
 
-   public static void ProcessTicket(Ticket ticket)
+   public void ProcessTicket(IPrintable printable)
    {
-       
-       ticket.PrintTicket();
+       printable.Print();
    }
+
+
    
 }

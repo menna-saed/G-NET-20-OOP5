@@ -93,10 +93,10 @@ public class Ticket
     }
     */
 
-    public string  movieName { get; set; } 
+    public string  MovieName { get; set; } 
     public Decimal  Price  { get; private set; }
-   public readonly int  TicketID  ;
-   private static int counter = 0;
+   public readonly int  TicketId  ;
+   private static int _counter = 0;
 
 
     public Decimal CheckPrice
@@ -117,26 +117,26 @@ public class Ticket
     }
     public Ticket(string movieName, decimal price)
     {
-        this.movieName = movieName;
+        this.MovieName = movieName;
         Price = price;
 
-        counter++;
-        TicketID = counter; 
+        _counter++;
+        TicketId = _counter; 
     }
 
     public decimal PriceAfterTax() => Price * 14 / 100;
 
     public override string ToString()
     {
-        return $"movieName : {movieName} , price :{Price} ,  ticketID :{TicketID}";
+        return $"movieName : {MovieName} , price :{Price} ,  ticketID :{TicketId}";
     }
 
-    public static int GetTotalTickets() => counter;
+    public static int GetTotalTickets() => _counter;
 
 
     public virtual void PrintTicket()
     {
-        Console.Write($"TicketId: {TicketID} , Movie: {movieName} , Price: {Price}  ,Price After Tax:  {PriceAfterTax()}");
+        Console.Write($"TicketId: {TicketId} , Movie: {MovieName} , Price: {Price}  ,Price After Tax:  {PriceAfterTax()}");
       
     }
 
